@@ -50,8 +50,11 @@ app.use((err, req, res, next) => {
 });
 
 // Connect DB then start server
-connectDB().then(() => {
-  app.listen(process.env.PORT || 5000, () =>
-    console.log(`Server running on port ${process.env.PORT || 5000}`),
-  );
-});
+// ✅ Yeh lagao
+const startServer = async () => {
+  await connectDB();
+};
+
+startServer();
+
+export default app;
