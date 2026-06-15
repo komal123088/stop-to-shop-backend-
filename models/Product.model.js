@@ -14,7 +14,7 @@ const productSchema = new mongoose.Schema(
     slug: { type: String, unique: true },
     description: { type: String, required: true },
     price: { type: Number, required: true, min: 0 },
-    discount: { type: Number, default: 0, min: 0, max: 100 }, // percentage
+    discount: { type: Number, default: 0, min: 0, max: 100 },
     stock: { type: Number, required: true, default: 0 },
     images: [{ type: String }],
     category: {
@@ -35,16 +35,13 @@ const productSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-// Auto-generate slug from name
-productSchema.pre("save", function (next) {
+productSchema.pre("save", async function () {
   if (this.isModified("name")) {
     this.slug =
       this.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now();
   }
-  next();
 });
 
-// Virtual: discounted price
 productSchema.virtual("salePrice").get(function () {
   if (!this.discount) return this.price;
   return +(this.price * (1 - this.discount / 100)).toFixed(2);

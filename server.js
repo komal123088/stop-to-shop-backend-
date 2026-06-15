@@ -48,13 +48,11 @@ app.use((err, req, res, next) => {
     .status(err.status || 500)
     .json({ message: err.message || "Server Error" });
 });
-
-// Connect DB then start server
-// ✅ Yeh lagao
 const startServer = async () => {
   await connectDB();
+  app.listen(process.env.PORT || 5000, () =>
+    console.log(`Server running on port ${process.env.PORT || 5000}`),
+  );
 };
 
 startServer();
-
-export default app;
