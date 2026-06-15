@@ -48,11 +48,10 @@ app.use((err, req, res, next) => {
     .status(err.status || 500)
     .json({ message: err.message || "Server Error" });
 });
-const startServer = async () => {
-  await connectDB();
-  app.listen(process.env.PORT || 5000, () =>
-    console.log(`Server running on port ${process.env.PORT || 5000}`),
-  );
-};
+connectDB();
 
-startServer();
+app.get("/", (req, res) => res.send("✅ Stop to Shop Backend Running"));
+
+app.listen(process.env.PORT || 5000, () => {
+  console.log(`Server running on port ${process.env.PORT || 5000}`);
+});
